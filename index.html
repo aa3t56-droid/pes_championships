@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 بطاقات المتسابقين</title>
+    <link rel="stylesheet" href="pes.css">
+</head>
+<body>
+    <!-- صفحة التسجيل/الدخول -->
+    <div id="loginPage" class="container">
+        <div class="login-box" id="registerBox">
+            <h1>🎮 نظام بطاقات المتسابقين</h1>
+            
+            <div class="form-group">
+                <label for="userName">اسم المستخدم:</label>
+                <input type="text" id="userName" placeholder="أدخل اسمك">
+                <div class="error" id="nameError"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="userPassword">كلمة السر:</label>
+                <input type="password" id="userPassword" placeholder="اختر كلمة سر قوية">
+                <div class="error" id="passwordError"></div>
+            </div>
+
+            <div class="selection-group">
+                <label>اختر بطاقتك:</label>
+                <div class="cards-container" id="playerCards">
+                    <!-- سيتم ملؤها بالجافاسكريبت -->
+                </div>
+                <div class="error" id="playerError"></div>
+            </div>
+
+            <div class="selection-group">
+                <label>اختر فريقك المفضل:</label>
+                <div class="teams-container" id="teamOptions">
+                    <!-- سيتم ملؤها بالجافاسكريبت -->
+                </div>
+                <div class="error" id="teamError"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="birthDate">تاريخ الميلاد:</label>
+                <input type="date" id="birthDate" value="2000-12-10">
+                <div class="error" id="dateError"></div>
+            </div>
+
+            <button class="btn" id="registerBtn">🚀 تسجيل جديد</button>
+            
+            <div class="login-option">
+                <span>لديك حساب بالفعل؟ </span>
+                <button class="toggle-btn" id="showLoginBtn">سجل دخولك</button>
+            </div>
+            
+            <div style="margin-top: 20px; text-align: center; font-size: 14px; color: #666;">
+                ⚠️ سيتم حفظ بياناتك على جهازك فقط
+            </div>
+        </div>
+
+        <!-- نموذج تسجيل الدخول -->
+        <div class="login-box hidden" id="loginBox">
+            <h1>🎮 تسجيل الدخول</h1>
+            
+            <div class="form-group">
+                <label for="loginUserName">اسم المستخدم:</label>
+                <input type="text" id="loginUserName" placeholder="أدخل اسم المستخدم">
+                <div class="error" id="loginNameError"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="loginPassword">كلمة السر:</label>
+                <input type="password" id="loginPassword" placeholder="أدخل كلمة السر">
+                <div class="error" id="loginPasswordError"></div>
+            </div>
+
+            <button class="btn" id="loginBtn">🔐 تسجيل الدخول</button>
+            
+            <div class="login-option">
+                <span>لا تملك حساباً؟ </span>
+                <button class="toggle-btn" id="showRegisterBtn">سجل حساباً جديداً</button>
+            </div>
+            
+            <div style="margin-top: 20px; text-align: center; font-size: 14px; color: #666;">
+                ⚠️ استخدم اسم المستخدم وكلمة السر التي سجلت بها
+            </div>
+        </div>
+    </div>
+
+    <!-- الصفحة الرئيسية -->
+    <div id="mainPage" class="hidden">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span>🎮</span>
+                    <span>بطاقات المتسابقين</span>
+                </div>
+                
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar"></div>
+                    <div>
+                        <div style="font-weight: bold; font-size: 16px;" id="userNameDisplay"></div>
+                        <div style="font-size: 14px; color: #666;" id="userTeamDisplay"></div>
+                    </div>
+                    <button class="logout-btn" id="logoutBtn">
+                        <span>🚪</span>
+                        <span>تسجيل الخروج</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-section="myCard">
+                <span>🃏</span>
+                <span>بطاقتي</span>
+            </button>
+            <button class="nav-tab" data-section="ranking">
+                <span>🏆</span>
+                <span>التصنيف</span>
+            </button>
+            <button class="nav-tab" data-section="tournament">
+                <span>🏅</span>
+                <span>البطولة</span>
+            </button>
+            <button class="nav-tab" data-section="dreamTeam">
+                <span>⚽</span>
+                <span>تشكيلة الأحلام</span>
+            </button>
+            <button class="nav-tab" data-section="quiz">
+                <span>❓</span>
+                <span>أسئلة كرة القدم</span>
+            </button>
+            <button class="nav-tab" data-section="adminPanel">
+                <span>👑</span>
+                <span>لوحة التحكم</span>
+            </button>
+        </nav>
+
+        <main class="container">
+            <!-- قسم بطاقتي -->
+            <section id="myCard" class="content-section active">
+                <h2 class="section-title">
+                    <span>🃏</span>
+                    بطاقتي الشخصية
+                </h2>
+                <div class="my-card-section">
+                    <div class="card-display">
+                        <div class="player-profile-image" id="playerProfileImage">
+                            <div class="no-image-text">👤</div>
+                        </div>
+                        <h3 id="playerName">لاعب</h3>
+                        <p id="playerPosition" style="color: #666; margin: 10px 0;"></p>
+                        
+                        <div class="player-stats">
+                            <div class="stat-item">
+                                <div class="stat-value" id="playerRating">0</div>
+                                <div class="stat-label">التقييم</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="playerAge">0</div>
+                                <div class="stat-label">العمر</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="playerRank">0</div>
+                                <div class="stat-label">الترتيب</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="playerCountry">---</div>
+                                <div class="stat-label">الجنسية</div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 20px; padding: 15px; background: rgba(102, 126, 234, 0.1); border-radius: 10px;">
+                            <p id="playerAchievements" style="color: #666; line-height: 1.5;">
+                                ...
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 style="color: #2c3e50; margin-bottom: 20px;">معلومات حسابك</h3>
+                        <div style="background: #f8f9fa; padding: 20px; border-radius: 15px;">
+                            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 15px;">
+                                <div style="background: white; padding: 12px; border-radius: 8px; text-align: center;">
+                                    <div style="font-size: 12px; color: #666;">اسم المستخدم</div>
+                                    <div style="font-weight: bold; color: #2c3e50;" id="accountName"></div>
+                                </div>
+                                <div style="background: white; padding: 12px; border-radius: 8px; text-align: center;">
+                                    <div style="font-size: 12px; color: #666;">فريقك المفضل</div>
+                                    <div style="font-weight: bold; color: #2c3e50;" id="accountTeam"></div>
+                                </div>
+                            </div>
+                            
+                            <h4 style="color: #2c3e50; margin-bottom: 15px;">📊 إحصائيات النظام</h4>
+                            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+                                <div style="background: white; padding: 10px; border-radius: 8px; text-align: center;">
+                                    <div style="font-size: 11px; color: #666;">إجمالي اللاعبين</div>
+                                    <div style="font-size: 20px; font-weight: bold; color: #667eea;" id="totalPlayersCount">0</div>
+                                </div>
+                                <div style="background: white; padding: 10px; border-radius: 8px; text-align: center;">
+                                    <div style="font-size: 11px; color: #666;">المستخدمون</div>
+                                    <div style="font-size: 20px; font-weight: bold; color: #4CAF50;" id="totalUsersCount">0</div>
+                                </div>
+                                <div style="background: white; padding: 10px; border-radius: 8px; text-align: center;">
+                                    <div style="font-size: 11px; color: #666;">المحجوز</div>
+                                    <div style="font-size: 20px; font-weight: bold; color: #f44336;" id="reservedCardsCount">0</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 20px; background: #fff3cd; padding: 15px; border-radius: 10px; border: 1px solid #ffeaa7;">
+                            <h4 style="color: #856404; margin-bottom: 10px;">💡 معلومات هامة</h4>
+                            <ul style="color: #856404; font-size: 14px; line-height: 1.6;">
+                                <li>البيانات تحفظ على جهازك فقط</li>
+                                <li>يمكن لكل لاعب أن يختار بطاقة واحدة فقط</li>
+                                <li>يمكن تغيير البطاقة عبر إدارة الحساب</li>
+                                <li>للمسؤول: اضغط على "لوحة التحكم" لمشاهدة جميع المستخدمين</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم التصنيف -->
+            <section id="ranking" class="content-section">
+                <h2 class="section-title">
+                    <span>🏆</span>
+                    ترتيب المتسابقين
+                </h2>
+                <div style="margin-bottom: 20px;">
+                    <button class="btn" id="refreshRanking" style="padding: 10px 20px; font-size: 14px;">
+                        🔄 تحديث التصنيف
+                    </button>
+                </div>
+                <div class="cards-container" id="rankingList">
+                    <!-- سيتم ملؤها بالجافاسكريبت -->
+                </div>
+            </section>
+
+           <!-- استبدل قسم البطولات الحالي بهذا -->
+<section id="tournament" class="content-section">
+    <h2 class="section-title">
+        <span>🏆</span>
+        بطولة الأصدقاء 2024
+    </h2>
+    
+    <div class="tournament-layout">
+        <!-- الجانب الأيمن: إنستغرام -->
+        <div class="instagram-side">
+            <div class="ig-container">
+                <div class="ig-header">
+                    <div class="ig-logo">📷</div>
+                    <h3>تابعني على انستغرام</h3>
+                </div>
+                <div class="ig-content">
+                    <p class="ig-description">لأحدث أخبار البطولة وتحديثات المباريات:</p>
+                    <a href="https://instagram.com/sii____ayoub" target="_blank" class="ig-profile">
+                        <span class="ig-at">@</span>
+                        <span class="ig-name">sii____ayoub</span>
+                    </a>
+                    <div class="ig-features">
+                        <div class="ig-feature">
+                            <span class="feature-icon">📸</span>
+                            <span>صور حصرية</span>
+                        </div>
+                        <div class="ig-feature">
+                            <span class="feature-icon">🎥</span>
+                            <span>فيديوهات المباريات</span>
+                        </div>
+                        <div class="ig-feature">
+                            <span class="feature-icon">🏆</span>
+                            <span>نتائج فورية</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ملاحظات مفيدة -->
+            <div class="notes-container">
+                <h4 class="notes-title">📝 ملاحظات هامة:</h4>
+                <ul class="notes-list">
+                    <li>كل مجموعة: 3 لاعبين × 4 مجموعات</li>
+                    <li>نظام الدوري: كل ضد كل</li>
+                    <li>النقاط: فوز = 3 نقاط، تعادل = 1 نقطة</li>
+                    <li>يتأهل أول اثنين من كل مجموعة</li>
+                    <li>قرعة الربع النهائي عشوائية</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- الجانب الأيسر: المجموعات -->
+        <div class="groups-side">
+            <!-- تزيين العنوان -->
+            <div class="groups-header">
+                <div class="title-decoration">
+                    <div class="football-ico">⚽</div>
+                    <h3>مجموعات البطولة</h3>
+                    <div class="football-ico">⚽</div>
+                </div>
+                <p class="groups-subtitle">4 مجموعات × 3 لاعبين = 12 متسابق</p>
+            </div>
+            
+            <!-- الجداول المنفصلة -->
+            <div class="tables-container">
+                <!-- المجموعة أ -->
+                <div class="group-table-wrapper">
+                    <div class="table-header group-a">
+                        <div class="table-icon">🔴</div>
+                        <h4>المجموعة أ</h4>
+                        <div class="table-badge">A</div>
+                    </div>
+                    <table class="tournament-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>اللاعب</th>
+                                <th>ل</th>
+                                <th>ف</th>
+                                <th>ت</th>
+                                <th>خ</th>
+                                <th>له</th>
+                                <th>عليه</th>
+                                <th>نقاط</th>
+                            </tr>
+                        </thead>
+                        <tbody id="groupA">
+                            <!-- سيتم ملؤها بالجافاسكريبت -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- المجموعة ب -->
+                <div class="group-table-wrapper">
+                    <div class="table-header group-b">
+                        <div class="table-icon">🔵</div>
+                        <h4>المجموعة ب</h4>
+                        <div class="table-badge">B</div>
+                    </div>
+                    <table class="tournament-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>اللاعب</th>
+                                <th>ل</th>
+                                <th>ف</th>
+                                <th>ت</th>
+                                <th>خ</th>
+                                <th>له</th>
+                                <th>عليه</th>
+                                <th>نقاط</th>
+                            </tr>
+                        </thead>
+                        <tbody id="groupB">
+                            <!-- سيتم ملؤها بالجافاسكريبت -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- المجموعة ج -->
+                <div class="group-table-wrapper">
+                    <div class="table-header group-c">
+                        <div class="table-icon">🟡</div>
+                        <h4>المجموعة ج</h4>
+                        <div class="table-badge">C</div>
+                    </div>
+                    <table class="tournament-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>اللاعب</th>
+                                <th>ل</th>
+                                <th>ف</th>
+                                <th>ت</th>
+                                <th>خ</th>
+                                <th>له</th>
+                                <th>عليه</th>
+                                <th>نقاط</th>
+                            </tr>
+                        </thead>
+                        <tbody id="groupC">
+                            <!-- سيتم ملؤها بالجافاسكريبت -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- المجموعة د -->
+                <div class="group-table-wrapper">
+                    <div class="table-header group-d">
+                        <div class="table-icon">🟢</div>
+                        <h4>المجموعة د</h4>
+                        <div class="table-badge">D</div>
+                    </div>
+                    <table class="tournament-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>اللاعب</th>
+                                <th>ل</th>
+                                <th>ف</th>
+                                <th>ت</th>
+                                <th>خ</th>
+                                <th>له</th>
+                                <th>عليه</th>
+                                <th>نقاط</th>
+                            </tr>
+                        </thead>
+                        <tbody id="groupD">
+                            <!-- سيتم ملؤها بالجافاسكريبت -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- زخارف إبداعية -->
+            <div class="creative-elements">
+                <div class="creative-item">
+                    <span class="creative-icon">⭐</span>
+                    <p>الجميع يبدأ من الصفر.. النجاح لمن يستمر</p>
+                </div>
+                <div class="creative-item">
+                    <span class="creative-icon">🔥</span>
+                    <p>ليس المهم كيف تبدأ.. المهم كيف تنتهي</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+            <!-- قسم تشكيلة الأحلام -->
+            <section id="dreamTeam" class="content-section">
+                <h2 class="section-title">
+                    <span>⚽</span>
+                    تشكيلة الأحلام
+                </h2>
+                <div class="coming-soon">
+                    <div style="font-size: 80px; margin-bottom: 20px;">🚧</div>
+                    <h3 style="color: #2c3e50; margin-bottom: 15px;">قيد التطوير</h3>
+                    <p style="color: #666; font-size: 18px;">هذه الميزة ستكون متاحة قريباً</p>
+                </div>
+            </section>
+
+            <!-- قسم أسئلة كرة القدم -->
+            <section id="quiz" class="content-section">
+                <h2 class="section-title">
+                    <span>❓</span>
+                    أسئلة كرة القدم
+                </h2>
+                <div class="coming-soon">
+                    <div style="font-size: 80px; margin-bottom: 20px;">⚽</div>
+                    <h3 style="color: #2c3e50; margin-bottom: 15px;">قيد التطوير</h3>
+                    <p style="color: #666; font-size: 18px;">المسابقة ستكون متاحة قريباً</p>
+                </div>
+            </section>
+
+            <!-- قسم لوحة التحكم -->
+            <section id="adminPanel" class="content-section">
+                <h2 class="section-title">
+                    <span>👑</span>
+                    لوحة التحكم - للمسؤول
+                </h2>
+                
+                <div style="background: #f8f9fa; padding: 25px; border-radius: 15px; margin-bottom: 20px;">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px;">
+                        <div class="stat-box-admin">
+                            <div class="stat-value-admin" id="adminUserCount">0</div>
+                            <div class="stat-label-admin">إجمالي المستخدمين</div>
+                        </div>
+                        <div class="stat-box-admin">
+                            <div class="stat-value-admin" id="adminReservedCount">0</div>
+                            <div class="stat-label-admin">البطاقات المحجوزة</div>
+                        </div>
+                        <div class="stat-box-admin">
+                            <div class="stat-value-admin" id="adminAvailableCount">0</div>
+                            <div class="stat-label-admin">البطاقات المتاحة</div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn" id="showAllUsersBtn" style="background: linear-gradient(135deg, #2196F3, #0D47A1);">
+                        👥 عرض جميع المستخدمين
+                    </button>
+                    
+                    <button class="btn" id="exportDataBtn" style="margin-top: 10px; background: linear-gradient(135deg, #4CAF50, #2E7D32);">
+                        📥 تصدير البيانات
+                    </button>
+                    
+                    <button class="btn" id="resetSystemBtn" style="margin-top: 10px; background: linear-gradient(135deg, #f44336, #c62828);">
+                        ⚠️ إعادة تعيين النظام
+                    </button>
+                </div>
+                
+                <div id="usersTableContainer" style="display: none;">
+                    <h3 style="color: #2c3e50; margin-bottom: 15px;">📋 قائمة جميع المستخدمين</h3>
+                    <div class="table-container">
+                        <table class="admin-table" id="usersTable">
+                            <thead>
+                                <tr>
+                                    <th>اسم المستخدم</th>
+                                    <th>كلمة السر</th>
+                                    <th>البطاقة</th>
+                                    <th>الفريق</th>
+                                    <th>تاريخ الميلاد</th>
+                                    <th>تاريخ التسجيل</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                                <!-- سيتم ملؤها بالجافاسكريبت -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- مشغل الموسيقى -->
+<div class="music-player">
+    <audio id="backgroundMusic" loop>
+        <source src="pes.mp3" type="audio/mpeg">
+        <source src="pes.ogg" type="audio/ogg">
+        <!-- إذا لم تعمل، استخدم رابط مباشر -->
+        <!-- <source src="https://example.com/your-music.mp3" type="audio/mpeg"> -->
+    </audio>
+    
+    <button id="musicToggle" class="music-btn">
+        <span class="music-icon">🎵</span>
+        <span class="music-text">تشغيل الموسيقى</span>
+    </button>
+    
+    <div class="music-info">
+        <span id="musicStatus">▶️ قيد التشغيل</span>
+        <span class="music-hint">♪</span>
+    </div>
+</div>
+    <script src="pes.js"></script>
+</body>
+</html>
